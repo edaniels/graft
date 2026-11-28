@@ -9,13 +9,13 @@ var (
 	// worth documenting again at some point because it's probably not perfect.
 	shimmedCmd = []byte(`#!/bin/sh
 set -e
-export PATH=$_GC_LOCAL_PATH
+export PATH="$_GC_LOCAL_PATH"
 if [ "$#" -lt 1 ]; then
 	args=""
 else
 	args="$(printf " %q" "${@}")"
 fi
-graft run-shimmed-cmd --pid=$GRAFT_SESSION --cwd=$(pwd) --cmd=$(basename $0) -- $args
+graft run-shimmed-cmd --pid="$GRAFT_SESSION" --cwd="$(pwd)" --cmd="$(basename -- "$0")" -- $args
 `)
 
 	// shimmedSudoCmd is like shimmedCmd but differs in that it's expected to always be called for all sudo commands
@@ -23,12 +23,12 @@ graft run-shimmed-cmd --pid=$GRAFT_SESSION --cwd=$(pwd) --cmd=$(basename $0) -- 
 	// TODO(erd): Investigate whether sudoer profile configuration could replace this shim.
 	shimmedSudoCmd = []byte(`#!/bin/sh
 set -e
-export PATH=$_GC_LOCAL_PATH
+export PATH="$_GC_LOCAL_PATH"
 if [ "$#" -lt 1 ]; then
-	exec $(basename $0) $@
+	exec "$(basename -- "$0")" "$@"
 fi
 
-cmd=$(basename $1)
+cmd=$(basename -- "$1")
 if [ -n "$_GC_SHIMS_PATH" ] && [ -x "$_GC_SHIMS_PATH/$cmd" ]; then
 	shift
 	if [ "$#" -lt 1 ]; then
@@ -36,9 +36,9 @@ if [ -n "$_GC_SHIMS_PATH" ] && [ -x "$_GC_SHIMS_PATH/$cmd" ]; then
 	else
 		args="$(printf " %q" "$@")"
 	fi
-	graft run-shimmed-cmd --pid=$GRAFT_SESSION --cwd=$(pwd) --sudo --cmd=$cmd -- $args
+	graft run-shimmed-cmd --pid="$GRAFT_SESSION" --cwd="$(pwd)" --sudo --cmd="$cmd" -- $args
 else
-	exec $(basename $0) $@
+	exec "$(basename -- "$0")" "$@"
 fi
 `)
 )

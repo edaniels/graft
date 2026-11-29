@@ -235,5 +235,5 @@ These are invoked by the shell hooks and PATH shims installed via
 `graft activate`. Listed only so you recognize them in process trees:
 
 - `graft report-cwd` - shell hook reports working directory to the daemon
-- `graft run-shimmed-cmd` - PATH shim entry point that forwards a command
+- `graft run-shimmed-argv` - PATH shim entry point that forwards a command
 - `graft raw` - raw stdin/stdout forwarder used by remote daemon transport

@@ -202,7 +202,7 @@ sequenceDiagram
     participant Remote as Remote Daemon
 
     User->>Shim: python main.py
-    Shim->>CLI: graft run-shimmed-cmd --cmd=python
+    Shim->>CLI: graft run-shimmed-argv --cmd=python
     CLI->>Daemon: RunShimmedCommand (gRPC)
     Daemon->>Daemon: Lookup connection for cmd
     Daemon->>Remote: RunCommand (gRPC)
@@ -221,7 +221,7 @@ When a connection forwards commands (e.g. `forward: [python]`), the SessionManag
 Since the shim directory is first in PATH, typing `python` runs the shim instead of the local binary. The shim:
 
 1. Restores the original PATH (to avoid recursive shimming)
-2. Calls `graft run-shimmed-cmd --pid=$GRAFT_SESSION --cwd=$(pwd) --cmd=python -- <args>`
+2. Calls `graft run-shimmed-argv --pid=$GRAFT_SESSION --cwd=$(pwd) --cmd=python -- <args>`
 3. The daemon looks up which connection handles `python` and forwards it
 
 ### Forward vs prefix-forward

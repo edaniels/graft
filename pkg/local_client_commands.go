@@ -863,7 +863,8 @@ func (client *LocalClient) RunCommandDetached(
 	return err
 }
 
-// RunShimmedCommand runs a command caught by the shimming shell interface.
+// RunShimmedCommand runs a command caught by the shimming shell interface, quoting arguments so that the
+// command receives them unchanged when the remote shell is bash or zsh.
 func (client *LocalClient) RunShimmedCommand(
 	ctx context.Context,
 	command string,
@@ -876,7 +877,7 @@ func (client *LocalClient) RunShimmedCommand(
 		CallerPID: pid,
 		CWD:       cwd,
 		Command:   command,
-		Arguments: arguments,
+		Arguments: quoteArgumentsForRemoteShell(arguments),
 		WithSudo:  withSudo,
 	})
 }

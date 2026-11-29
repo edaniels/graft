@@ -28,9 +28,9 @@ var (
 	runShimmedSudo bool
 )
 
-var runShimmedCmdCmd = &cobra.Command{
-	Use:    "run-shimmed-cmd [flags] [args...]",
-	Short:  "Run a shimmed command (shim script plumbing)",
+var runShimmedArgvCmd = &cobra.Command{
+	Use:    "run-shimmed-argv [flags] [args...]",
+	Short:  "Run a shimmed command with its raw arguments (shim script plumbing)",
 	Hidden: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		client, ctx := newClient(cmd.Context(), cmd, args, false)
@@ -56,14 +56,14 @@ func init() {
 	reportCwdCmd.Flags().Uint64Var(&reportCwdPID, "pid", 0, "Session PID")
 	errors.Unchecked(reportCwdCmd.MarkFlagRequired("pid"))
 
-	runShimmedCmdCmd.Flags().Uint64Var(&runShimmedPID, "pid", 0, "Session PID")
-	errors.Unchecked(runShimmedCmdCmd.MarkFlagRequired("pid"))
-	runShimmedCmdCmd.Flags().StringVar(&runShimmedCwd, "cwd", "", "Current working directory")
-	errors.Unchecked(runShimmedCmdCmd.MarkFlagRequired("cwd"))
-	runShimmedCmdCmd.Flags().StringVar(&runShimmedCmd, "cmd", "", "Command name")
-	errors.Unchecked(runShimmedCmdCmd.MarkFlagRequired("cmd"))
-	runShimmedCmdCmd.Flags().BoolVar(&runShimmedSudo, "sudo", false, "Run as sudo")
+	runShimmedArgvCmd.Flags().Uint64Var(&runShimmedPID, "pid", 0, "Session PID")
+	errors.Unchecked(runShimmedArgvCmd.MarkFlagRequired("pid"))
+	runShimmedArgvCmd.Flags().StringVar(&runShimmedCwd, "cwd", "", "Current working directory")
+	errors.Unchecked(runShimmedArgvCmd.MarkFlagRequired("cwd"))
+	runShimmedArgvCmd.Flags().StringVar(&runShimmedCmd, "cmd", "", "Command name")
+	errors.Unchecked(runShimmedArgvCmd.MarkFlagRequired("cmd"))
+	runShimmedArgvCmd.Flags().BoolVar(&runShimmedSudo, "sudo", false, "Run as sudo")
 
 	rootCmd.AddCommand(reportCwdCmd)
-	rootCmd.AddCommand(runShimmedCmdCmd)
+	rootCmd.AddCommand(runShimmedArgvCmd)
 }
